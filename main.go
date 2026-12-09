@@ -238,7 +238,7 @@ func prNodes(all []*node) []*node {
 }
 
 // annotatePRs applies the shared cache to the nodes: each gets its branch's
-// PR or none, and the ticket of the PR title when branch/label yielded none
+// PR, else the PR of the branch that names its ticket, or none, and the ticket of the PR title when branch/label yielded none
 // (replaced or cleared when the PR changes).
 func annotatePRs(nodes []*node, prs sharedPRs) {
 	for _, n := range nodes {
@@ -246,6 +246,10 @@ func annotatePRs(nodes []*node, prs sharedPRs) {
 			n.ticket, n.prTicket = "", false
 		}
 		p, _, _ := prs.branch(n.ghSlug, n.branch)
+		if p == nil {
+			// A PR opened for the node's ticket from another branch.
+			_, p = prs.ticketBranch(n.ghSlug, n.branch, n.ticket)
+		}
 		if p == nil {
 			n.pr = nil
 			continue

@@ -283,6 +283,24 @@ func TestAnnotatePRsFromSharedCache(t *testing.T) {
 		t.Error("the branch's own ticket wins over the PR title's")
 	}
 
+	// a PR opened for the node's ticket from another branch
+	tk := &node{ghSlug: "Me/R", branch: "SYF2-6811", ticket: "SYF2-6811"}
+	other := &node{ghSlug: "me/r", branch: "SYF2-681", ticket: "SYF2-681"}
+	turl := "https://github.com/me/r/pull/7315"
+	ts := emptySharedPRs()
+	ts.Branches["me/r"] = map[string]sharedBranch{
+		"SYF2-6811":                  {CheckedAt: time.Now()},
+		"claude/syf2-6811-agg-floor": {URL: &turl, CheckedAt: time.Now()},
+	}
+	ts.Pulls[turl] = sharedPR{Number: 7315, State: "open", Title: "fix: floor (SYF2-6811)"}
+	annotatePRs([]*node{tk, other}, ts)
+	if tk.pr == nil || tk.pr.Number != 7315 {
+		t.Errorf("the ticket's PR on another branch: %+v", tk.pr)
+	}
+	if other.pr != nil {
+		t.Errorf("SYF2-681 does not name syf2-6811: %+v", other.pr)
+	}
+
 	// a ticket taken from a PR title goes with that PR
 	n := &node{ghSlug: "me/r", branch: "b"}
 	url := "https://github.com/me/r/pull/1"
