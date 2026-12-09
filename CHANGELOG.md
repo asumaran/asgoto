@@ -1,3 +1,9 @@
+## v0.25.1 (2026-12-09)
+
+* fix(prs): show the ticket's PR opened from another branch (2e1c7c0)
+* chore(prshare): sync the shared PR cache format (e2baed8)
+* chore(prs): port per-account backoff from asmeta prshare.go (4e2f5cb)
+
 ## v0.25.0 (2026-10-08)
 
 * feat: search spaces by the harness worker name and task ref (dc1fda2)
