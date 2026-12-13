@@ -1,3 +1,7 @@
+## v0.25.2 (2026-12-13)
+
+* chore(plugin): open the popup at full window size (1963b74)
+
 ## v0.25.1 (2026-12-09)
 
 * fix(prs): show the ticket's PR opened from another branch (2e1c7c0)
