@@ -38,7 +38,7 @@ command = "asumaran.asgoto.open"
 description = "asgoto (bubbletea tree: type to search)"
 ```
 
-The pane opens as a session-modal `popup` (55% x 90%, sized in the manifest)
+The pane opens as a session-modal `popup` that fills the window (100% x 100%, sized in the manifest)
 with keyboard focus. herdr injects `HERDR_BIN_PATH` / `HERDR_SOCKET_PATH` (so
 the binary talks to the same herdr server) and `HERDR_PLUGIN_STATE_DIR`, where
 runtime state (the settings `panes` and `order`, and `prcache.json`) lives.

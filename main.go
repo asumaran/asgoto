@@ -971,7 +971,7 @@ type keyMap struct {
 
 // ShortHelp is the help line: the tool's own actions, the panel's key and the
 // quit keys. The list's keys (listnav.go) and the copy key are in the panel:
-// at the popup's 55% width the line would be cut before the quit keys.
+// in a narrow terminal the line would be cut before the quit keys.
 func (k keyMap) ShortHelp() []key.Binding {
 	return []key.Binding{k.Filter, k.Select, k.Toggle, k.Help, k.Quit}
 }

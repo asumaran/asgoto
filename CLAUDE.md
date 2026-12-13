@@ -186,7 +186,7 @@ scripts/pty-check.py ./asgoto   # end-to-end TUI check on a pty (python3 + pyte)
 ## How it's wired into herdr
 
 The plugin requires herdr >= 0.7.5. The manifest declares the `picker` popup
-pane (55% x 90%) and the `open` action; herdr has no `plugin_pane` keybind
+pane (100% x 100%, the whole window) and the `open` action; herdr has no `plugin_pane` keybind
 type, so the key binds the action, which runs `scripts/open-pane.sh` ->
 `herdr plugin pane open`:
 

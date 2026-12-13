@@ -8,7 +8,7 @@ DEMO_OUT="docs/demo.gif"
 # The initial workspace is the linked plugin's checkout, so the demo starts on
 # "asgoto main" whatever directory the recording runs from.
 DEMO_START_CWD="$HOME/Developer/asgoto"
-# The demo popup opens bigger than the manifest's 55% x 50% so it reads well
+# The demo popup opens smaller than the manifest's 100% x 100% so it reads well
 # in the GIF; open-pane.sh picks these up from the session server's env.
 DEMO_SESSION_ENV=(ASGOTO_POPUP_WIDTH=60% ASGOTO_POPUP_HEIGHT=60%)
 
